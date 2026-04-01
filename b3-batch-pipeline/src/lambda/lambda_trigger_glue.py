@@ -5,7 +5,7 @@ Environment variables expected:
 - RAW_PREFIX (default: raw/b3_quotes)
 - GLUE_DATABASE (default: b3_analytics_db)
 - GLUE_TABLE (default: b3_refined_daily)
-- REFINED_S3_PATH (example: s3://my-bucket/refined/b3_quotes_daily)
+- REFINED_S3_PATH (example: s3://my-bucket/refined/b3_quotes)
 """
 
 from __future__ import annotations

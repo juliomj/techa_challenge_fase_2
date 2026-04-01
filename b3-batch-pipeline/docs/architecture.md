@@ -58,6 +58,7 @@ Este projeto implementa um pipeline **batch diário** para dados de ações da B
 - **Glue Job**: transformação, cálculos temporais, agregação mensal, escrita em refined e atualização de catálogo.
 - **Glue Catalog**: metadados e tabelas externas.
 - **Athena**: camada de consumo SQL sem servidor.
+- **Nomenclatura de tabelas**: `b3_refined_daily` (daily) e `b3_refined_daily_monthly` (monthly).
 
 ## 5. Particionamento
 - **Raw**: `raw/b3_quotes/ticker=<ticker>/ingestion_date=YYYY-MM-DD/*.parquet`.

@@ -107,27 +107,14 @@ monthly_df = (
     .withColumn("process_date", F.lit(process_date))
 )
 
-# 6) Write refined daily partitioned by date + ticker
+# 6) Prepare refined datasets (single write path via Glue sinks)
 refined_daily_path = f"{refined_s3_path}/daily"
-(
-    enriched_df.repartition("ticker", "year", "month")
-    .write.mode("append")
-    .format("parquet")
-    .partitionBy("ticker", "year", "month")
-    .save(refined_daily_path)
-)
-
-# 7) Write refined monthly partitioned by ticker/year/month
 refined_monthly_path = f"{refined_s3_path}/monthly"
-(
-    monthly_df.repartition("ticker", "year", "month")
-    .write.mode("append")
-    .format("parquet")
-    .partitionBy("ticker", "year", "month")
-    .save(refined_monthly_path)
-)
 
-# 8) Update Glue Catalog automatically via sink
+enriched_df_out = enriched_df.repartition("ticker", "year", "month")
+monthly_df_out = monthly_df.repartition("ticker", "year", "month")
+
+# 7) Write once and update Glue Catalog automatically via sink
 sink_daily = glue_context.getSink(
     connection_type="s3",
     path=refined_daily_path,
@@ -137,7 +124,7 @@ sink_daily = glue_context.getSink(
 )
 sink_daily.setCatalogInfo(catalogDatabase=database, catalogTableName=glue_table_daily)
 sink_daily.setFormat("glueparquet")
-sink_daily.writeFrame(DynamicFrame.fromDF(enriched_df, glue_context, "dyf_daily"))
+sink_daily.writeFrame(DynamicFrame.fromDF(enriched_df_out, glue_context, "dyf_daily"))
 
 sink_monthly = glue_context.getSink(
     connection_type="s3",
@@ -148,6 +135,6 @@ sink_monthly = glue_context.getSink(
 )
 sink_monthly.setCatalogInfo(catalogDatabase=database, catalogTableName=glue_table_monthly)
 sink_monthly.setFormat("glueparquet")
-sink_monthly.writeFrame(DynamicFrame.fromDF(monthly_df, glue_context, "dyf_monthly"))
+sink_monthly.writeFrame(DynamicFrame.fromDF(monthly_df_out, glue_context, "dyf_monthly"))
 
 job.commit()

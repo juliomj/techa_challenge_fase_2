@@ -122,6 +122,7 @@ python src/extractor/extract_b3_data.py \
 2. Verifique no Glue Catalog as tabelas:
    - `b3_refined_daily`
    - `b3_refined_daily_monthly`
+   > Observação: a tabela mensal é derivada automaticamente como `<GLUE_TABLE>_monthly`.
 3. Rode as queries do arquivo `sql/athena_queries.sql`.
 
 ## 13) Queries de exemplo
