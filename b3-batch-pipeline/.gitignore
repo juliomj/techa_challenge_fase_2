@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Build artifacts
+*.zip
+*.egg-info/
+
+# Local data and logs
+/tmp/
+*.log
+*.parquet
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*.auto.tfvars
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
